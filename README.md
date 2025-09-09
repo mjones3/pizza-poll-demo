@@ -1,234 +1,143 @@
-# React Kiro Starter
+# Pizza Polling Application
 
-A modern, production-ready React starter template built with Vite, TypeScript, Supabase, and shadcn/ui. This template provides a solid foundation for building scalable web applications with modern tooling and best practices.
+An experiment in contract-first application development using AI-assisted coding.
 
-## ✨ Features
+## Project Overview
 
-- ⚡ **Vite** - Fast build tool with HMR and optimized production builds
-- ⚛️ **React 19** - Latest React with modern features
-- 🔷 **TypeScript** - Full type safety and IntelliSense support
-- 🗄️ **Supabase** - Backend-as-a-Service with database and authentication
-- 🎨 **shadcn/ui** - Beautiful, accessible UI components
-- 🎯 **Tailwind CSS** - Utility-first CSS framework
-- 🧪 **Vitest** - Fast unit testing with React Testing Library
-- 📏 **ESLint & Prettier** - Code quality and formatting
-- 🔄 **React Router** - Client-side routing
-- 📱 **Responsive Design** - Mobile-first approach
+This project demonstrates how a complete real-time web application can be built from a single prompt and UI prototype. A UI was designed in Figma, and the entire application was developed using Kiro AI with minimal human intervention.
 
-## 🚀 Quick Start
+![Alt text](images/pizza-poll.png 'Prototype given to Kiro')
+
+## The Original Prompt
+
+The following single prompt was given to build the entire application:
+
+> "Create a pizza polling application using shadcn/ui components. See the attached image for the ui layout. When a user loads the application in his browser, he has the option to vote yes or no to order pizza. The number in the "Total votes" field is the total number of votes that have been cast by all users. This number updates live as votes are cast by other users that are also using the application. When a user votes "Yes" the vote is submitted and the vote button is disabled and the text is changed to "Voted". The vote button for "No" is disabled as well but the text remains the same. The progress bar on both the yes and no cards is a representation of the percentage of votes "yes" and "no" of the total votes respectively. These progress bars update live as votes are cast by the current user or any other user casting votes."
+
+## What Kiro Built
+
+From this single prompt and UI prototype, Kiro AI automatically generated a complete full-stack application with the following technical architecture:
+
+### Frontend (Next.js 15 + React)
+
+- **Framework**: Next.js 15 with App Router
+- **UI Components**: shadcn/ui component library (Card, Button, Progress, Badge)
+- **Styling**: Tailwind CSS with custom design system
+- **Real-time Communication**: Socket.io client with comprehensive error handling
+- **State Management**: React hooks with optimistic updates
+- **Type Safety**: Full TypeScript implementation with custom interfaces
+
+### Backend (Node.js + Express)
+
+- **Server**: Express.js with HTTP and WebSocket support
+- **Real-time Engine**: Socket.io server for live vote broadcasting
+- **Data Storage**: In-memory vote store with session tracking
+- **Vote Processing**: Atomic vote operations with rollback capabilities
+- **Rate Limiting**: Built-in spam protection and validation
+
+### Key Technical Features
+
+1. **Real-time Synchronization**: Live vote updates across all connected clients
+2. **Session Management**: One vote per user session with persistent tracking
+3. **Error Handling**: Comprehensive error boundaries and graceful degradation
+4. **Hydration Safety**: Client-side rendering to prevent SSR mismatches
+5. **Connection Resilience**: Automatic reconnection and offline detection
+6. **Input Validation**: Server-side vote sanitization and validation
+7. **Performance Optimization**: Debounced interactions and efficient re-rendering
+
+### Architecture Highlights
+
+- **Separation of Concerns**: Clean separation between UI, business logic, and data layers
+- **Component Composition**: Reusable, testable React components
+- **Event-Driven Design**: Socket.io events for decoupled real-time communication
+- **Defensive Programming**: Extensive error handling and edge case management
+- **Responsive Design**: Mobile-first approach with adaptive layouts
+
+## Development Efficiency
+
+**Total Kiro Credits Used**: 42 spec credits, 36 vibe credits
+
+This represents the computational cost to transform a single prompt and UI mockup into a production-ready application with:
+
+- Complete frontend and backend implementation
+- Real-time functionality
+- Error handling and edge cases
+- Type safety and validation
+- Responsive design
+- Production deployment readiness
+
+## Technology Stack
+
+- **Frontend**: Next.js 15, React 18, TypeScript, Tailwind CSS, shadcn/ui
+- **Backend**: Node.js, Express.js, Socket.io
+- **Package Manager**: Bun (for optimal performance)
+- **Development**: Hot reload, TypeScript compilation, ESLint
+
+## Getting Started
 
 ### Prerequisites
 
 - Node.js 18+ or Bun
-- A Supabase project (create one at [supabase.com](https://supabase.com))
-- GitHub CLI (optional, for template usage)
-
-### Creating a New Project from Template
-
-#### Option 1: Using GitHub CLI (Recommended)
-
-```bash
-# Create a new repository from this template
-gh repo create my-awesome-project --template uratmangun/react-kiro-starter --public
-
-# Clone your new repository
-gh repo clone my-awesome-project
-cd my-awesome-project
-```
-
-#### Option 2: Using GitHub Web Interface
-
-1. Go to [github.com/uratmangun/react-kiro-starter](https://github.com/uratmangun/react-kiro-starter)
-2. Click the green **"Use this template"** button
-3. Choose **"Create a new repository"**
-4. Fill in your repository details and click **"Create repository"**
-5. Clone your new repository:
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
-   cd YOUR_REPO_NAME
-   ```
-
-#### Option 3: Manual Clone (Development)
-
-```bash
-# For contributing to this template or development purposes
-git clone https://github.com/uratmangun/react-kiro-starter.git
-cd react-kiro-starter
-```
+- Modern web browser with WebSocket support
 
 ### Installation
 
-1. **Install dependencies**
+1. Clone the repository
+2. Install dependencies:
+
    ```bash
    bun install
-   # or
-   npm install
    ```
 
-2. **Set up environment variables**
+3. Start the backend server:
+
    ```bash
-   cp .env.example .env
-   ```
-   
-   Update `.env` with your Supabase credentials:
-   ```env
-   VITE_SUPABASE_URL=your_supabase_project_url
-   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+   bun run server
    ```
 
-3. **Start the development server**
+4. Start the frontend development server:
+
    ```bash
    bun dev
-   # or
-   npm run dev
    ```
 
-4. **Open your browser**
-   Navigate to `http://localhost:5173`
+5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-## 📁 Project Structure
+The application will automatically connect to the WebSocket server and enable real-time voting.
+
+## Project Structure
 
 ```
-src/
-├── components/          # Reusable UI components
-│   ├── common/         # Common components
-│   ├── layout/         # Layout components
-│   ├── providers/      # Context providers
-│   └── ui/            # shadcn/ui components
-├── hooks/              # Custom React hooks
-├── lib/               # Utility libraries
-│   ├── supabase.ts    # Supabase client configuration
-│   └── supabase-errors.ts # Error handling utilities
-├── pages/             # Page components
-├── types/             # TypeScript type definitions
-├── test/              # Test utilities
-└── assets/            # Static assets
+├── app/                    # Next.js App Router
+├── components/
+│   ├── ui/                # shadcn/ui components
+│   └── pizza-poll/        # Application components
+├── lib/                   # Utilities and configurations
+├── server/                # Backend Express + Socket.io server
+├── types/                 # TypeScript type definitions
+└── .kiro/                 # Kiro AI project specifications
 ```
 
-## 🛠️ Available Scripts
+## Key Learnings
 
-| Command | Description |
-|---------|-------------|
-| `bun dev` | Start development server |
-| `bun build` | Build for production |
-| `bun preview` | Preview production build |
-| `bun test` | Run tests in watch mode |
-| `bun test:run` | Run tests once |
-| `bun test:ui` | Run tests with UI |
-| `bun test:coverage` | Run tests with coverage |
-| `bun lint` | Lint code |
-| `bun lint:fix` | Fix linting issues |
-| `bun format` | Format code with Prettier |
-| `bun format:check` | Check code formatting |
-| `bun type-check` | Check TypeScript types |
-| `bun check-all` | Run all checks (type, lint, format, test) |
+This project demonstrates:
 
-## 🗄️ Supabase Configuration
+1. **AI-Driven Development**: How modern AI can translate high-level requirements into working code
+2. **Contract-First Design**: Starting with UI/UX specifications leads to better user experiences
+3. **Full-Stack Coherence**: AI can maintain consistency across frontend and backend implementations
+4. **Production Quality**: AI-generated code can include enterprise-grade error handling and optimization
 
-### Environment Setup
+## Future Enhancements
 
-1. Create a new project at [supabase.com](https://supabase.com)
-2. Go to Settings > API to find your project URL and anon key
-3. Update your `.env` file with these credentials
+Potential improvements that could be added:
 
-### Database Schema
-
-The project includes TypeScript types for your database schema in `src/types/database.ts`. Update this file to match your Supabase database structure.
-
-### Authentication
-
-The Supabase client is configured with:
-- Auto token refresh
-- Session persistence
-- URL session detection
-
-### Error Handling
-
-The project includes comprehensive error handling utilities in `src/lib/supabase-errors.ts` with:
-- Retry mechanisms
-- Error logging
-- User-friendly error messages
-
-## 🎨 UI Components
-
-This project uses [shadcn/ui](https://ui.shadcn.com/) components built on top of:
-- **Radix UI** - Unstyled, accessible components
-- **Tailwind CSS** - Utility-first styling
-- **Class Variance Authority** - Component variants
-- **Lucide React** - Beautiful icons
-
-### Adding New Components
-
-```bash
-bunx shadcn@latest add button
-# or
-npx shadcn@latest add button
-```
-
-## 🧪 Testing
-
-The project is configured with:
-- **Vitest** - Fast test runner
-- **React Testing Library** - Component testing utilities
-- **jsdom** - DOM environment for tests
-- **@testing-library/jest-dom** - Custom matchers
-
-### Running Tests
-
-```bash
-# Run tests in watch mode
-bun test
-
-# Run tests once
-bun test:run
-
-# Run tests with coverage
-bun test:coverage
-
-# Run tests with UI
-bun test:ui
-```
-
-## 📦 Technologies Used
-
-- **Frontend**: React 19, TypeScript, Vite
-- **Styling**: Tailwind CSS, shadcn/ui, Radix UI
-- **Backend**: Supabase
-- **Routing**: React Router DOM
-- **Testing**: Vitest, React Testing Library
-- **Code Quality**: ESLint, Prettier
-- **Package Manager**: Bun (recommended) or npm
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/amazing-feature`
-3. Make your changes
-4. Run the checks: `bun check-all`
-5. Commit your changes: `git commit -m 'Add amazing feature'`
-6. Push to the branch: `git push origin feature/amazing-feature`
-7. Open a Pull Request
-
-### Development Guidelines
-
-- Follow the existing code style
-- Write tests for new features
-- Update documentation as needed
-- Ensure all checks pass before submitting
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🆘 Support
-
-If you encounter any issues or have questions:
-
-1. Check the [Issues](../../issues) page
-2. Create a new issue if needed
-3. Refer to the [Supabase Documentation](https://supabase.com/docs)
-4. Check the [shadcn/ui Documentation](https://ui.shadcn.com/)
+- User authentication and persistent voting history
+- Vote analytics and reporting dashboard
+- Multiple poll topics and categories
+- Mobile app using React Native
+- Database persistence (PostgreSQL/MongoDB)
+- Deployment automation and scaling
 
 ---
 
-**Happy coding! 🚀**
+_This project showcases the power of AI-assisted development in rapidly prototyping and building production-ready applications from minimal specifications._
